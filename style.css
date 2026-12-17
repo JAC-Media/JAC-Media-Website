@@ -811,36 +811,117 @@ h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; }
   .offer-cta .btn-lg { padding: 1rem 1.25rem; font-size: 1rem; }
 }
 
-/* Small pilot note under the packages */
+/* Pilot offer card under the offer */
 .pilot-note-section {
   padding-top: 0;
 }
 
-.pilot-note {
-  max-width: 560px;
+.pilot-offer {
+  position: relative;
+  max-width: 900px;
   margin-inline: auto;
-  padding: 1.25rem 1.5rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
   text-align: center;
-  background: rgba(196, 200, 206, 0.07);
-  border: 1px solid rgba(196, 200, 206, 0.4);
-  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(179, 22, 29, 0.24) 0%, rgba(179, 22, 29, 0) 70%),
+    linear-gradient(135deg, rgba(196, 200, 206, 0.14) 0%, rgba(196, 200, 206, 0.02) 40%, rgba(196, 200, 206, 0.02) 60%, rgba(196, 200, 206, 0.12) 100%),
+    var(--black-soft);
+  border: 1.5px solid var(--silver);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow-card), 0 0 40px rgba(196, 200, 206, 0.08);
 }
 
-.pilot-note-title {
-  margin: 0 0 0.35rem;
-  font-size: var(--fs-lg);
-  font-weight: 800;
+/* Metallic top edge */
+.pilot-offer::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--silver-gradient);
+}
+
+.pilot-offer-title {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.75rem, 1.35rem + 2vw, 2.75rem);
   text-wrap: balance;
 }
 
-.pilot-note-text {
-  margin: 0;
+.pilot-offer-title .text-silver {
+  display: block;
 }
 
-.pilot-note-text a {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.pilot-flag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  padding: 0.45rem 1.15rem;
+  background: rgba(179, 22, 29, 0.2);
+  border: 1.5px solid var(--red-button);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Pulsing "live" dot */
+.pilot-flag::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 0 rgba(229, 28, 36, 0.7);
+  animation: pilot-pulse 1.8s ease-out infinite;
+}
+
+@keyframes pilot-pulse {
+  70%  { box-shadow: 0 0 0 9px rgba(229, 28, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 28, 36, 0); }
+}
+
+/* Three glowing dots, one per open spot */
+.pilot-spots {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.pilot-spots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6a70 0%, var(--crimson) 55%, var(--red-button) 100%);
+  border: 1.5px solid var(--silver);
+  box-shadow: 0 0 14px rgba(229, 28, 36, 0.55);
+}
+
+.pilot-offer-text {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pilot-offer-text strong {
+  font-weight: 800;
+}
+
+.pilot-offer-cta {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.pilot-offer-cta .btn {
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .pilot-offer-cta .btn-lg { padding: 1rem 1.25rem; font-size: 1rem; }
 }
 
 /* ---------- 7e. Pilot program ---------- */
